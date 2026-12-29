@@ -1,0 +1,17 @@
+bin/
+obj/
+.vs/
+*.user
+*.suo
+*.nupkg
+*.snupkg
+*.onnx
+*.pt
+*.weights
+*.engine
+
+# Local development
+/Directory.Build.targets
+/src/OPNX.AI/Tracking/
+/src/OPNX.AI/Detect/Yolo/PredictionTrackingExtensions.cs
+/PRIVATE-RELEASE-REVIEW.md
