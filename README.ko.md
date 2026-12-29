@@ -14,7 +14,7 @@
 
 [개발자 시작](#시작하기) · [OPNX.Samples GitHub](https://github.com/OPNXLabs/opnx-samples) · [프로젝트 상담](#영상-연동과-맞춤-개발)
 
-![AI로 생성한 교통 장면에서 YOLO26s로 차량과 보행자를 검출한 화면](https://raw.githubusercontent.com/OPNXLabs/opnx-ai/master/docs/images/yolo-image-analysis.png)
+![AI로 생성한 교통 장면에서 YOLO26s로 차량과 보행자를 검출한 화면](docs/images/yolo-image-analysis.png)
 
 AI로 생성한 교통 장면을 OPNX.Samples.Yolo에서 YOLO26s로 분석한 예시입니다. OPNX.UI 뷰어에 차량과 보행자 등 31건의 검출 결과를 경계 상자와 신뢰도로 표시합니다. 실행 로그에는 추론과 그리기 시간이 기록됩니다.
 
@@ -124,3 +124,9 @@ YOLO26은 최종 검출 결과를 반환하는 end-to-end 출력과 후보별 �
 OPNX가 소유하고 권리를 확보한 부분은 학습·연구·테스트·비운영 내부 평가에 사용할 수 있습니다. 상업적 사용, 운영 및 재배포에는 사전 서면 허가가 필요합니다. 제3자 권리는 개별 조건을 따릅니다.
 
 [OPNX.Lib](https://github.com/OPNXLabs/opnx-lib) · [OPNX.UI](https://github.com/OPNXLabs/opnx-ui) · [OPNX.Samples](https://github.com/OPNXLabs/opnx-samples)
+
+---
+
+> **“강하고 담대하라. 두려워하지 말며 놀라지 말라.”**
+>
+> — 여호수아 1:9

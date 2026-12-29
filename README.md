@@ -14,7 +14,7 @@ Use the external coding AI tools you prefer. OPNX does not include an AI coding 
 
 [Developer quick start](#start-here) · [OPNX.Samples on GitHub](https://github.com/OPNXLabs/opnx-samples) · [Discuss a project](#video-integration-and-custom-development)
 
-![YOLO26s detecting vehicles and pedestrians in an AI-generated traffic scene](https://raw.githubusercontent.com/OPNXLabs/opnx-ai/master/docs/images/yolo-image-analysis.png)
+![YOLO26s detecting vehicles and pedestrians in an AI-generated traffic scene](docs/images/yolo-image-analysis.png)
 
 OPNX.Samples.Yolo analyzes an AI-generated traffic scene with YOLO26s. The OPNX.UI viewer displays 31 detections, including vehicles and pedestrians, with bounding boxes and confidence scores. The log shows prediction and drawing times.
 
@@ -128,3 +128,9 @@ For object detection and smart search integration with an existing VMS, a scoped
 Learning, research, testing and internal non-production evaluation are permitted under the license for eligible OPNX-owned material. Commercial use, production and redistribution require prior written permission. Third-party terms apply separately.
 
 [OPNX.Lib](https://github.com/OPNXLabs/opnx-lib) · [OPNX.UI](https://github.com/OPNXLabs/opnx-ui) · [OPNX.Samples](https://github.com/OPNXLabs/opnx-samples)
+
+---
+
+> **“Have not I commanded thee? Be strong and of a good courage; be not afraid, neither be thou dismayed: for the LORD thy God is with thee whithersoever thou goest.”**
+>
+> — Joshua 1:9, King James Version (KJV)
