@@ -14,7 +14,7 @@
 
 [개발자 시작](#시작하기) · [OPNX.Samples GitHub](https://github.com/OPNXLabs/opnx-samples) · [프로젝트 상담](#영상-연동과-맞춤-개발)
 
-![AI로 생성한 교통 장면에서 YOLO26s로 차량과 보행자를 검출한 화면](docs/images/yolo-image-analysis.png)
+![AI로 생성한 교통 장면에서 YOLO26s로 차량과 보행자를 검출한 화면](https://raw.githubusercontent.com/OPNXLabs/opnx-ai/master/docs/images/yolo-image-analysis.png)
 
 AI로 생성한 교통 장면을 OPNX.Samples.Yolo에서 YOLO26s로 분석한 예시입니다. OPNX.UI 뷰어에 차량과 보행자 등 31건의 검출 결과를 경계 상자와 신뢰도로 표시합니다. 실행 로그에는 추론과 그리기 시간이 기록됩니다.
 
@@ -38,25 +38,19 @@ dotnet add package OPNX.AI --prerelease
 
 소스에서 시작하려면 .NET 10 x64 프로젝트에 `src/OPNX.AI/OPNX.AI.csproj`를 참조하고, 운영체제에 맞는 OpenCvSharp 네이티브 런타임을 추가하세요. 아래 예제에는 이미지와 포즈 모델이 필요합니다.
 
-[OPNX.Samples GitHub](https://github.com/OPNXLabs/opnx-samples)에서 영상 뷰어와 재생 타임라인 예제를 확인하세요. YOLO 샘플은 현재 로컬 AI 프로젝트를 참조하며, NuGet 배포 후 공개 샘플에 추가할 예정입니다.
+### YOLO 이미지 분석 샘플
 
-로컬 YOLO 샘플을 실행하려면 Windows에서 .NET 10 SDK와 x64 환경을 준비하고 `opnx-ai`와 `opnx-samples`를 같은 상위 폴더에 둡니다. YOLO 프로젝트가 포함된 샘플 작업본의 루트에서 실행합니다.
+**OPNX.Samples.Yolo**는 OPNX.AI의 전용 WPF 예제입니다. 위 화면처럼 ONNX 모델로 이미지를 분석하고 OPNX.UI 뷰어에서 객체의 위치와 신뢰도를 확인할 수 있습니다. 실행 로그에서 모델 로딩, 이미지 준비, 추론, 그리기 시간도 비교할 수 있습니다.
+
+[OPNX.Samples.Yolo 소스 보기](https://github.com/OPNXLabs/opnx-samples/tree/master/src/OPNX.Samples.Yolo)
+
+샘플은 NuGet에서 OPNX.AI 패키지를 가져옵니다. Windows x64에 .NET 10 SDK를 설치한 뒤 [OPNX.Samples](https://github.com/OPNXLabs/opnx-samples)를 내려받고, 저장소 루트에서 아래 명령을 실행하세요.
 
 ```powershell
 dotnet run --project src/OPNX.Samples.Yolo
 ```
 
-모델 버전과 Task, CPU 또는 CUDA를 선택하고 ONNX 파일을 지정하세요. 이미지를 열면 분석이 시작됩니다. 결과를 원본 이미지 위에 표시하고 모델 로딩, 이미지 준비, 추론, 그리기 시간을 각각 기록합니다. 같은 설정으로 재실행하면 모델 세션을 재사용합니다.
-
-## OPNX SDK와 OPNX.V
-
-[OPNX.Lib](https://github.com/OPNXLabs/opnx-lib)는 영상 디코딩과 스트리밍을, [OPNX.UI](https://github.com/OPNXLabs/opnx-ui)는 WPF 관제 화면을 제공합니다. [RTSP 뷰어](https://github.com/OPNXLabs/opnx-samples/tree/master/src/OPNX.Samples.RtspViewer)에서 영상 입력을, [재생 타임라인](https://github.com/OPNXLabs/opnx-samples/tree/master/src/OPNX.Samples.PlaybackTimeline)에서 이벤트 표시를 살펴보세요.
-
-영상 분석을 관제 화면에 연결하려면 Lib에서 디코딩한 프레임을 AI에 전달하고, UI에서 객체 위치를 표시하거나 감지 시각을 재생 타임라인에 연결할 수 있습니다.
-
-**OPNX.V**는 Lib와 UI를 적용한 소스 비공개 분산형 VMS/NVR입니다. 아래 화면은 제품의 다채널 관제 예시입니다. [라이브·녹화·재생 데모](https://github.com/OPNXLabs/opnx-lib/blob/master/docs/images/opnx-v-live-record-playback.gif)
-
-![OPNX.V 다채널 관제](https://raw.githubusercontent.com/OPNXLabs/opnx-lib/master/docs/images/opnx-v-live-monitoring.png)
+모델 버전과 Task, CPU 또는 CUDA를 선택하고 ONNX 파일을 지정하세요. 이미지를 열면 분석이 시작됩니다. 같은 설정으로 재실행하면 모델 세션을 재사용합니다.
 
 ## SDK 사용 환경
 
@@ -112,6 +106,16 @@ YOLO26은 최종 검출 결과를 반환하는 end-to-end 출력과 후보별 �
 | v10 | [YOLOv10](https://github.com/THU-MIG/yolov10) | AGPL-3.0 |
 | v12 | [YOLO12](https://github.com/sunsmarterjie/yolov12) | AGPL-3.0 |
 | YOLOX | [YOLOX](https://github.com/Megvii-BaseDetection/YOLOX) | Apache-2.0 |
+
+## OPNX SDK와 OPNX.V
+
+[OPNX.Lib](https://github.com/OPNXLabs/opnx-lib)는 영상 디코딩과 스트리밍을, [OPNX.UI](https://github.com/OPNXLabs/opnx-ui)는 WPF 관제 화면을 제공합니다. [RTSP 뷰어](https://github.com/OPNXLabs/opnx-samples/tree/master/src/OPNX.Samples.RtspViewer)에서 영상 입력을, [재생 타임라인](https://github.com/OPNXLabs/opnx-samples/tree/master/src/OPNX.Samples.PlaybackTimeline)에서 이벤트 표시를 살펴보세요.
+
+영상 분석을 관제 화면에 연결하려면 Lib에서 디코딩한 프레임을 AI에 전달하고, UI에서 객체 위치를 표시하거나 감지 시각을 재생 타임라인에 연결할 수 있습니다.
+
+**OPNX.V**는 Lib와 UI를 적용한 소스 비공개 분산형 VMS/NVR입니다. 아래 화면은 제품의 다채널 관제 예시입니다. [라이브·녹화·재생 데모](https://github.com/OPNXLabs/opnx-lib/blob/master/docs/images/opnx-v-live-record-playback.gif)
+
+![OPNX.V 다채널 관제](https://raw.githubusercontent.com/OPNXLabs/opnx-lib/master/docs/images/opnx-v-live-monitoring.png)
 
 ## 영상 연동과 맞춤 개발
 

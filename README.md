@@ -14,7 +14,7 @@ Use the external coding AI tools you prefer. OPNX does not include an AI coding 
 
 [Developer quick start](#start-here) · [OPNX.Samples on GitHub](https://github.com/OPNXLabs/opnx-samples) · [Discuss a project](#video-integration-and-custom-development)
 
-![YOLO26s detecting vehicles and pedestrians in an AI-generated traffic scene](docs/images/yolo-image-analysis.png)
+![YOLO26s detecting vehicles and pedestrians in an AI-generated traffic scene](https://raw.githubusercontent.com/OPNXLabs/opnx-ai/master/docs/images/yolo-image-analysis.png)
 
 OPNX.Samples.Yolo analyzes an AI-generated traffic scene with YOLO26s. The OPNX.UI viewer displays 31 detections, including vehicles and pedestrians, with bounding boxes and confidence scores. The log shows prediction and drawing times.
 
@@ -38,25 +38,19 @@ dotnet add package OPNX.AI --prerelease
 
 To use the source, reference `src/OPNX.AI/OPNX.AI.csproj` from a .NET 10 x64 application and add the OpenCvSharp native runtime for your platform. The example below requires an image and a pose model.
 
-Explore the video viewers and playback timeline in [OPNX.Samples on GitHub](https://github.com/OPNXLabs/opnx-samples). The YOLO sample currently references the local AI project. It is planned for the public samples repository after the NuGet release.
+### YOLO Image Analysis Sample
 
-To run the local YOLO sample, use a checkout containing `src/OPNX.Samples.Yolo`. On Windows x64, install the .NET 10 SDK and place `opnx-ai` beside `opnx-samples`. Run this command from the root of a samples checkout containing the YOLO project.
+**OPNX.Samples.Yolo** is a WPF sample built for OPNX.AI. Run an ONNX model on an image and inspect object locations and confidence scores in the OPNX.UI viewer shown above. The log reports model loading, image preparation, prediction and drawing times separately.
+
+[View the OPNX.Samples.Yolo source](https://github.com/OPNXLabs/opnx-samples/tree/master/src/OPNX.Samples.Yolo)
+
+The sample uses the OPNX.AI NuGet package. Install the .NET 10 SDK on Windows x64, clone [OPNX.Samples](https://github.com/OPNXLabs/opnx-samples), and run the following command from the repository root.
 
 ```powershell
 dotnet run --project src/OPNX.Samples.Yolo
 ```
 
-Select the model version, task, CPU or CUDA, and an ONNX file. Open an image to run inference. The viewer overlays predictions and logs model loading, preparation, prediction and drawing times separately. Repeated runs with the same settings reuse the session.
-
-## OPNX SDK and OPNX.V
-
-[OPNX.Lib](https://github.com/OPNXLabs/opnx-lib) handles video decoding and streaming. [OPNX.UI](https://github.com/OPNXLabs/opnx-ui) provides WPF monitoring controls. Explore video input in the [RTSP viewer](https://github.com/OPNXLabs/opnx-samples/tree/master/src/OPNX.Samples.RtspViewer) and event presentation in the [playback timeline](https://github.com/OPNXLabs/opnx-samples/tree/master/src/OPNX.Samples.PlaybackTimeline).
-
-For a monitoring application, pass frames decoded by Lib to AI, then use UI to overlay detections and link event timestamps to the playback timeline.
-
-**OPNX.V** is a closed-source distributed VMS/NVR built with Lib and UI. The screen below shows product monitoring. [Watch live monitoring, recording and playback](https://github.com/OPNXLabs/opnx-lib/blob/master/docs/images/opnx-v-live-record-playback.gif)
-
-![OPNX.V monitoring](https://raw.githubusercontent.com/OPNXLabs/opnx-lib/master/docs/images/opnx-v-live-monitoring.png)
+Select the model version, task, CPU or CUDA, and an ONNX file. Open an image to run inference. Repeated runs with the same settings reuse the session.
 
 ## SDK requirements
 
@@ -116,6 +110,16 @@ Choose a compatible ONNX file you are entitled to use. The SDK distribution excl
 | v10 | [YOLOv10](https://github.com/THU-MIG/yolov10) | AGPL-3.0 |
 | v12 | [YOLO12](https://github.com/sunsmarterjie/yolov12) | AGPL-3.0 |
 | YOLOX | [YOLOX](https://github.com/Megvii-BaseDetection/YOLOX) | Apache-2.0 |
+
+## OPNX SDK and OPNX.V
+
+[OPNX.Lib](https://github.com/OPNXLabs/opnx-lib) handles video decoding and streaming. [OPNX.UI](https://github.com/OPNXLabs/opnx-ui) provides WPF monitoring controls. Explore video input in the [RTSP viewer](https://github.com/OPNXLabs/opnx-samples/tree/master/src/OPNX.Samples.RtspViewer) and event presentation in the [playback timeline](https://github.com/OPNXLabs/opnx-samples/tree/master/src/OPNX.Samples.PlaybackTimeline).
+
+For a monitoring application, pass frames decoded by Lib to AI, then use UI to overlay detections and link event timestamps to the playback timeline.
+
+**OPNX.V** is a closed-source distributed VMS/NVR built with Lib and UI. The screen below shows product monitoring. [Watch live monitoring, recording and playback](https://github.com/OPNXLabs/opnx-lib/blob/master/docs/images/opnx-v-live-record-playback.gif)
+
+![OPNX.V monitoring](https://raw.githubusercontent.com/OPNXLabs/opnx-lib/master/docs/images/opnx-v-live-monitoring.png)
 
 ## Video Integration and Custom Development
 
