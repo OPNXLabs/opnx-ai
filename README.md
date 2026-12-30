@@ -56,7 +56,21 @@ Select the model version, task, CPU or CUDA, and an ONNX file. Open an image to 
 
 Use .NET 10 x64, OpenCvSharp and a matching native runtime. CPU is the default. CUDA and TensorRT require compatible vendor libraries. Use one predictor per worker.
 
+## Components And Project Scope
+
+| Component | Role |
+| --- | --- |
+| [OPNX.Lib](https://github.com/OPNXLabs/opnx-lib) | Video, streaming, communication and data foundations |
+| [OPNX.UI](https://github.com/OPNXLabs/opnx-ui) | WPF video and monitoring controls |
+| [OPNX.AI](https://github.com/OPNXLabs/opnx-ai) | ONNX YOLO inference with detection, segmentation, pose, oriented boxes and classification results |
+| [OPNX Samples](https://github.com/OPNXLabs/opnx-samples) | Runnable examples and the YOLO still-image source sample |
+| OPNX.V | Closed-source product example with core v1.0 implemented; deployment and field validation are being prepared |
+
+The NuGet SDK is preview; the YOLO sample uses `0.1.0-preview.20261230.1`. Models, weights, trackers and re-ID are not included. Task/model-output compatibility follows the table below, not a claim of validation of every model or environment. Applications implement alerts, search and frame scheduling.
+
 ## Structure
+
+`PredictionTrackingExtensions.ToTrackingDetection` converts prediction data to a detection record; it is not a tracker and does not assign persistent identities across frames.
 
 - `Common`: shared bounding-box and detection models.
 - `Detect`: YOLO inference and output parsing.

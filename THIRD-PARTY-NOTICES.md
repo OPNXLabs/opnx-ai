@@ -19,6 +19,8 @@ FFmpeg.AutoGen provides bindings. Native FFmpeg terms depend on the build and en
 
 The separate YOLO sample resolves FFmpeg.AutoGen 9.0.1.1 and OpenCvSharp4 with OpenCvSharp4.runtime.win 4.13.0.20261107. Both OpenCvSharp packages declare Apache-2.0. Native binaries carry additional notices. The sample and OPNX.Lib and OPNX.UI have separate terms.
 
+Current AI source directly declares FFmpeg.AutoGen 8.0.0, OpenCvSharp4 4.11.0.20250507 and Microsoft.ML.OnnxRuntime.Gpu 1.18.1. The consuming YOLO sample adds its own OpenCvSharp runtime; review its actual restored graph. The December 15 eight-sample ZIP predates this AI sample. This notice is not clearance for a new binary distribution.
+
 ## Source history and models
 
 The YOLOv5 parser may incorporate material from [Yolov5Net](https://github.com/techwingslab/yolov5-net). The exact revision and extent of reuse are unknown. This attribution is included as a precaution. The MIT terms below apply to any material derived from Yolov5Net, including portions incorporated in OPNX source files.

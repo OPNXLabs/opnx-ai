@@ -56,7 +56,21 @@ dotnet run --project src/OPNX.Samples.Yolo
 
 .NET 10 x64와 OpenCvSharp에 맞는 네이티브 런타임이 필요합니다. 기본 장치는 CPU입니다. CUDA와 TensorRT는 호환되는 제조사 라이브러리가 필요합니다. 작업자별로 predictor를 하나씩 사용하세요.
 
+## 구성 요소와 프로젝트 범위
+
+| 구성 요소 | 역할 |
+| --- | --- |
+| [OPNX.Lib](https://github.com/OPNXLabs/opnx-lib) | 영상·통신·데이터 기반 |
+| [OPNX.UI](https://github.com/OPNXLabs/opnx-ui) | WPF 영상·관제 UI |
+| [OPNX.AI](https://github.com/OPNXLabs/opnx-ai) | ONNX YOLO 이미지 추론 |
+| [OPNX Samples](https://github.com/OPNXLabs/opnx-samples) | 실행 예제와 YOLO 정지 이미지 소스 샘플 |
+| OPNX.V | 핵심 v1.0 구현 완료, 배포·현장 검증 준비 중인 소스 비공개 제품 |
+
+NuGet은 프리뷰이며 YOLO 샘플은 `0.1.0-preview.20261230.1`을 사용합니다. 모델·가중치·트래커·re-ID는 포함하지 않습니다. task별 호환성은 아래 표를 따르며 모든 모델·환경 검증을 의미하지 않습니다. 알람·검색·프레임 스케줄링은 애플리케이션에서 구현합니다.
+
 ## 구성
+
+`PredictionTrackingExtensions.ToTrackingDetection`은 추론 결과를 Detection 데이터로 변환하는 어댑터이며, 프레임 간 동일성을 유지하거나 추적 ID를 부여하는 트래커가 아닙니다.
 
 - Common은 검출 결과와 좌표를 정의합니다.
 - Detect/Yolo는 ONNX 추론과 버전별 출력 해석을 담당합니다.
